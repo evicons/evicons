@@ -2,9 +2,16 @@
 
 All notable changes to this project are documented in this file.
 
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). All packages, `@evicons/react`, `@evicons/svg` and (from 0.9.0) `@evicons/vue`, share one version.
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). All packages, `@evicons/react`, `@evicons/svg`, (from 0.9.0) `@evicons/vue` and (from 0.13.0) `@evicons/react-native`, share one version.
 
 ## [Unreleased]
+
+## [0.13.0] - 2026-12-20
+
+### Added
+
+- `@evicons/react-native`: React Native components for all 92 icons, for Expo and bare apps, with the component names of `@evicons/react`. They draw with `react-native-svg` (peer dependency, next to `react` and `react-native`). Props: `size`, `color` (default `#000`, because React Native has no inherited `currentColor`), `strokeWidth`, `absoluteStrokeWidth` and `title`; all other props go to the `Svg` component, children follow the icon's shapes, and the ref is forwarded to `Svg`. Icons are hidden from VoiceOver and TalkBack by default; a `title`, `accessibilityLabel` or `aria-label` makes the icon an image with that name. Filled map markers take `fill` for the pin and `color` for the sign. Tree-shakable ESM with TypeScript types, single icons under `@evicons/react-native/icons/<name>`. The icon modules are generated from the same sources as the React and Vue ones.
+- Documentation: "React Native" (README and evicons.dev/docs#react-native).
 
 ## [0.12.0] - 2026-11-25
 
@@ -183,7 +190,8 @@ First version, not published to npm. The first published release is 0.2.0.
   - `status-unknown`: unknown (question mark)
   - `status-queue`: queue (two cars, one behind the other)
 
-[Unreleased]: https://github.com/evicons/evicons/compare/v0.12.0...HEAD
+[Unreleased]: https://github.com/evicons/evicons/compare/v0.13.0...HEAD
+[0.13.0]: https://github.com/evicons/evicons/compare/v0.12.0...v0.13.0
 [0.12.0]: https://github.com/evicons/evicons/releases/tag/v0.12.0
 [0.11.0]: https://github.com/evicons/evicons/releases/tag/v0.11.0
 [0.10.1]: https://github.com/evicons/evicons/releases/tag/v0.10.1
