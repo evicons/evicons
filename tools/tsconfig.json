@@ -6,5 +6,5 @@
     "types": ["node"]
   },
   "include": ["./**/*.ts", "../tests/**/*.ts"],
-  "exclude": ["../tests/consumer-next"]
+  "exclude": ["../tests/consumer-next", "../tests/consumer-rn"]
 }

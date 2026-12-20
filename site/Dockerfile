@@ -10,6 +10,7 @@ COPY package.json package-lock.json ./
 COPY packages/react/package.json packages/react/
 COPY packages/svg/package.json packages/svg/
 COPY packages/vue/package.json packages/vue/
+COPY packages/react-native/package.json packages/react-native/
 COPY site/package.json site/
 RUN npm ci --ignore-scripts
 

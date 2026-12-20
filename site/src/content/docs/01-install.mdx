@@ -3,13 +3,14 @@ id: install
 title: Install
 ---
 
-EVicons ships as three packages with the same icons and one shared version. Use the React or Vue components in those apps and the SVG package everywhere else.
+EVicons ships as four packages with the same icons and one shared version. Use the React, Vue or React Native components in those apps and the SVG package everywhere else.
 
 | Package | Contents |
 |---|---|
 | `@evicons/react` | React components, tree-shakable ESM with TypeScript types |
 | `@evicons/svg` | Raw SVG files, an SVG sprite and `icons.json` (names, meanings, tags, aliases) |
 | `@evicons/vue` | Vue 3 components, tree-shakable ESM with TypeScript types |
+| `@evicons/react-native` | React Native components for Expo and bare apps, drawn with `react-native-svg` |
 
 ```sh
 npm i @evicons/react
@@ -21,6 +22,10 @@ npm i @evicons/svg
 
 ```sh
 npm i @evicons/vue
+```
+
+```sh
+npm i @evicons/react-native
 ```
 
 EVicons covers only e-mobility and EV charging. Keep a general icon set such as Lucide for arrows, menus and other UI icons; the two sit side by side.
@@ -41,6 +46,7 @@ Every icon is also served as `https://api.iconify.design/evicons/<name>.svg`. Ic
 |---|---|
 | React | 18 and 19 (peer dependency `^18.0.0 \|\| ^19.0.0`) |
 | Vue | 3.5 or later (peer dependency `^3.5.0`); Nuxt 3.13.1 or later, or any Nuxt 3 with Vue 3.5 installed |
+| React Native | 0.72 or later with `react-native-svg` 13 or later (peer dependencies; tested with React Native 0.89 and `react-native-svg` 15); Expo and bare apps |
 | Server rendering | Node.js 20 or later (tested on 20 and 24); works in React Server Components, no `'use client'` needed |
 | Module format | ESM only, no CommonJS build; `require()` works on Node.js versions with `require(esm)` (20.19+, 22.12+) |
 | TypeScript | Types included |

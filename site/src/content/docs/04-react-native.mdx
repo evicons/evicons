@@ -1,0 +1,73 @@
+---
+id: react-native
+title: React Native
+---
+
+`@evicons/react-native` has the same icons and component names as the React package, for Expo and bare React Native apps. It draws with [`react-native-svg`](https://github.com/software-mansion/react-native-svg), which you install next to it.
+
+```sh
+npx expo install react-native-svg
+npm i @evicons/react-native
+```
+
+```tsx
+import { Text, View } from 'react-native'
+import { PlugType2 } from '@evicons/react-native'
+
+export function Connector() {
+  return (
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+      <PlugType2 size={20} color="#0f172a" />
+      <Text>Type 2 · 22 kW</Text>
+    </View>
+  )
+}
+```
+
+A single icon can also be imported directly, as a named or default export. This needs a bundler that reads the `exports` field of `package.json`, which Metro does by default from React Native 0.79:
+
+```ts
+import PlugType2 from '@evicons/react-native/icons/plug-type-2'
+```
+
+### React Native props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `size` | `number \| string` | `24` | Width and height. Numbers are density-independent pixels; strings are passed as is (for example `"100%"`). |
+| `color` | `ColorValue` | `#000` | Colour of the strokes and of the solid bolts. |
+| `strokeWidth` | `number \| string` | `1.5` | Stroke width in icon units (the icon is drawn on a 24 × 24 grid). |
+| `absoluteStrokeWidth` | `boolean` | `false` | Keep the stroke at `strokeWidth` pixels at every size. |
+| `title` | `string` | | Accessible name (see below). |
+| `ref` | | | Forwarded to the `Svg` component of `react-native-svg`. |
+| ...all other `Svg` props | | | Passed through to `Svg` (`style`, `testID`, `onLayout`, `fill`, `opacity`, ...). Children are rendered after the icon's shapes. |
+
+The prop type is exported as `EvIconProps`, the component type as `EvIconComponent`.
+
+### Colour and accessibility
+
+React Native has no CSS and no `currentColor` that is inherited from a parent, so the colour is a prop. Without `color` the icon is black:
+
+```tsx
+import { StatusAvailable } from '@evicons/react-native'
+
+<StatusAvailable color="#16a34a" title="Available" />
+```
+
+In a dark theme pass your text colour, for example from `useColorScheme()` or your theme.
+
+Icons are decorative by default and hidden from VoiceOver and TalkBack (`accessibilityElementsHidden` and `importantForAccessibility="no-hide-descendants"`; `aria-hidden` on the web). Icons complement visible text; when an icon stands alone and carries meaning, give it a name with `title`. It is then announced as an image with that name (`accessible`, `accessibilityRole="image"`, `accessibilityLabel`).
+
+An `accessibilityLabel` or `aria-label` that you pass is used instead of `title`, and every accessibility prop that you pass wins over the defaults.
+
+### Filled markers
+
+Without CSS, a filled marker takes two props: `fill` colours the pin and `color` the sign in it.
+
+```tsx
+import { MarkerAc } from '@evicons/react-native'
+
+<MarkerAc size={36} fill="#16a34a" color="#fff" accessibilityLabel="AC charger, available" />
+```
+
+The pin outline takes `color` too, so the marker reads as one solid shape. Shapes with a fill of their own, such as the bolt of `marker-charging`, keep following `color`.

@@ -77,9 +77,25 @@ test('writes the same modules for Vue when vueDir is set', async () => {
   expect(html).toContain('evicon-test-ring')
 })
 
-test('the checked-in Vue sources match the React ones', () => {
+test('writes the same modules for React Native when reactNativeDir is set', async () => {
+  const reactNativeDir = join(tmp, 'rn-src')
+  mkdirSync(reactNativeDir)
+  for (const f of ['create-ev-icon.ts', 'types.ts']) copyFileSync(join(ROOT, 'packages/react-native/src', f), join(reactNativeDir, f))
+  mkdirSync(join(reactNativeDir, 'icons'))
+  writeFileSync(join(reactNativeDir, 'icons/old.ts'), 'x')
+  buildIcons({ ...opts(), reactNativeDir })
+  expect(existsSync(join(reactNativeDir, 'icons/old.ts'))).toBe(false)
+  expect(read('rn-src/index.ts')).toBe(read('react-src/index.ts'))
+  for (const f of readdirSync(join(reactDir, 'icons'))) expect(read('rn-src/icons', f)).toBe(read('react-src/icons', f))
+  const mod = await import(/* @vite-ignore */ join(reactNativeDir, 'icons/test-ring.ts'))
+  expect(mod.default).toBe(mod.TestRing)
+  const { container } = render(createElement(mod.TestRing))
+  expect(container.querySelector('rn-circle')?.getAttribute('data-props')).toContain('"r":"9"')
+})
+
+test.each(['vue', 'react-native'])('the checked-in %s sources match the React ones', (pkg) => {
   const react = join(ROOT, 'packages/react/src')
-  const vue = join(ROOT, 'packages/vue/src')
+  const vue = join(ROOT, 'packages', pkg, 'src')
   expect(readFileSync(join(vue, 'index.ts'), 'utf8')).toBe(readFileSync(join(react, 'index.ts'), 'utf8'))
   const files = readdirSync(join(react, 'icons')).sort()
   expect(readdirSync(join(vue, 'icons')).sort()).toEqual(files)
@@ -221,7 +237,7 @@ test('refuses to build when lint fails', () => {
 
 test('package LICENSE files are byte-identical copies of the root LICENSE', () => {
   const root = readFileSync(join(ROOT, 'LICENSE'))
-  for (const pkg of ['react', 'svg', 'vue']) {
+  for (const pkg of ['react', 'svg', 'vue', 'react-native']) {
     const file = join(ROOT, 'packages', pkg, 'LICENSE')
     expect(existsSync(file), `${file} is missing`).toBe(true)
     expect(readFileSync(file), `${file} differs from the root LICENSE`).toEqual(root)

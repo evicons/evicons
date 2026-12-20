@@ -1,5 +1,5 @@
 // Every ```tsx block in the docs is a working example: it is written to a module, imported against the workspace
-// packages and rendered with react-dom/server. A snippet that only lists JSX lines is wrapped in a component;
+// packages and rendered with react-dom/server (the React Native examples against doubles of React Native). A snippet that only lists JSX lines is wrapped in a component;
 // a snippet that exports components renders each of them.
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -87,6 +87,11 @@ describe('docs snippets', () => {
       expect(components.length, 'exported components').toBeGreaterThan(0)
       for (const [name, Component] of components) {
         const html = renderToString(createElement(Component, exampleProps[name] ?? {}))
+        if (block.code.includes('@evicons/react-native')) {
+          // Rendered against the doubles of react-native and react-native-svg (site/vitest.config.ts).
+          expect(html, name).toContain('<rn-svg')
+          continue
+        }
         expect(html, name).toContain('<svg')
         expect(html, name).toContain('class="evicon evicon-')
         for (const icon of exampleIcons[name]?.has ?? []) expect(html, name).toContain(`evicon-${icon}"`)

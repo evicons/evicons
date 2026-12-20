@@ -1,0 +1,20 @@
+{
+  "name": "evicons-consumer-rn",
+  "private": true,
+  "description": "Smoke test: compiles and renders the packed @evicons/react-native tarball against the real react-native and react-native-svg (run `npm run test:consumer-rn` from the repo root)",
+  "type": "module",
+  "dependencies": {
+    "@evicons/react-native": "file:evicons-react-native.tgz",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-native": "0.89.1",
+    "react-native-svg": "15.16.2",
+    "react-native-web": "0.22.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "esbuild": "0.28.2",
+    "typescript": "5.9.3"
+  }
+}

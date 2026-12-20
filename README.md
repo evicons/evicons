@@ -18,6 +18,7 @@ EVicons covers **only** e-mobility. General UI icons (arrows, menu, search, clos
 | [`@evicons/react`](packages/react) | React components, tree-shakable ESM with TypeScript types |
 | [`@evicons/svg`](packages/svg) | Raw SVG files, an SVG sprite and `icons.json` (names, meanings, tags, aliases) |
 | [`@evicons/vue`](packages/vue) | Vue 3 components, tree-shakable ESM with TypeScript types |
+| [`@evicons/react-native`](packages/react-native) | React Native components for Expo and bare apps, drawn with `react-native-svg` |
 
 ## Installation
 
@@ -31,6 +32,10 @@ npm install @evicons/svg
 
 ```sh
 npm install @evicons/vue
+```
+
+```sh
+npm install @evicons/react-native
 ```
 
 ### Iconify
@@ -170,6 +175,26 @@ import { PlugType2 } from '@evicons/vue'
 ```
 
 Props: `size`, `strokeWidth`, `absoluteStrokeWidth` and `title`, with the same defaults and accessibility rules as in React. `class`, `style`, `aria-*`, `data-*` and listeners fall through to the `<svg>`; slot content is rendered after the icon's shapes. Single icons can be imported from `@evicons/vue/icons/<name>`. The components render on the server (Nuxt, `vue/server-renderer`); the `<title>` id comes from Vue's `useId`, which counts per app, so set `app.config.idPrefix` when a page mounts more than one Vue app.
+
+## Usage (React Native)
+
+`@evicons/react-native` has the same icons and component names as the React package, for Expo and bare React Native apps. It draws with [`react-native-svg`](https://github.com/software-mansion/react-native-svg), which you install next to it (`npx expo install react-native-svg`).
+
+```tsx
+import { Text, View } from 'react-native'
+import { PlugType2 } from '@evicons/react-native'
+
+export function Connector() {
+  return (
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+      <PlugType2 size={20} color="#0f172a" />
+      <Text>Type 2 · 22 kW</Text>
+    </View>
+  )
+}
+```
+
+Props: `size`, `color` (default `#000`; React Native has no inherited `currentColor`), `strokeWidth`, `absoluteStrokeWidth` and `title`; all other props go to the `Svg` component. Icons are hidden from VoiceOver and TalkBack unless they get a `title` or an `accessibilityLabel`. A filled map marker takes `fill` for the pin and `color` for the sign: `<MarkerAc fill="#16a34a" color="#fff" />`. Details are in the [package README](packages/react-native).
 
 ## Usage (SVG)
 
@@ -787,6 +812,7 @@ A connector whose `standard` has no icon gets none from the lookup; show `chargi
 |---|---|
 | React | 18 and 19 (peer dependency `^18.0.0 \|\| ^19.0.0`) |
 | Vue | 3.5 or later (peer dependency `^3.5.0`); Nuxt 3.13.1 or later, or any Nuxt 3 with Vue 3.5 installed |
+| React Native | 0.72 or later with `react-native-svg` 13 or later (peer dependencies; tested with React Native 0.89 and `react-native-svg` 15); Expo and bare apps |
 | Server rendering | Node.js 20 or later (tested on 20 and 24); works in React Server Components, no `'use client'` needed |
 | Module format | ESM only, no CommonJS build; `require()` works on Node.js versions with `require(esm)` (20.19+, 22.12+) |
 | TypeScript | Types included |

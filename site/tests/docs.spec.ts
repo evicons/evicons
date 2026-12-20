@@ -11,6 +11,7 @@ test('docs has every section with a working table of contents', async ({ page })
     '#install',
     '#react',
     '#vue',
+    '#react-native',
     '#svg',
     '#colouring',
     '#status',
